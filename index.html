@@ -1,308 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#061327">
-
-<title>STUDY ORBIT 🐼 | NEXT TOPPERS</title>
-
+<meta name="theme-color" content="#ffffff">
+<title>STUDY ORBIT • Next Toppers</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:system-ui,-apple-system,Arial,sans-serif;
+ background:#ffffff;color:#0f172a;
+ height:100vh;width:100vw;overflow:hidden;
+ display:flex;flex-direction:column;
 }
 
-html, body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  font-family: Arial, sans-serif;
-  background: #f4f7fb;
+/* CLEAN TOP HEADER */
+.topbar{
+ position:relative;z-index:30;
+ background:#ffffff;
+ padding:12px 16px;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ border-bottom:1px solid #f1f5f9;
 }
-
-.app {
-  width: 100%;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
+.brand{
+ display:flex;align-items:center;gap:8px;
+ text-decoration:none;color:#0f172a;
+ font-weight:800;font-size:16px;letter-spacing:3px;
 }
-
-/* TOP HEADER */
-.header {
-  min-height: 88px;
-  background: #061327;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 15px;
-  gap: 10px;
-  flex-shrink: 0;
-  box-shadow: 0 3px 12px #0002;
-  z-index: 10;
+.brand span{
+ font-size:20px;letter-spacing:0;line-height:1;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
+.wa-btn{
+ background:#16a34a;color:#fff;text-decoration:none;
+ padding:9px 15px;border-radius:999px;
+ font-size:13px;font-weight:700;
+ display:inline-flex;align-items:center;gap:6px;
+ box-shadow:0 4px 12px rgba(22,163,74,.22);
+ flex-shrink:0;
 }
+.wa-btn:hover{background:#15803d}
 
-.logo {
-  width: 55px;
-  height: 55px;
-  min-width: 55px;
-  border-radius: 50%;
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 31px;
+/* FRAME AREA */
+.frame-wrap{
+ position:relative;
+ flex:1;width:100%;
+ overflow:hidden;background:#ffffff;
 }
-
-.brand-info h2 {
-  color: #ffc64d;
-  font-size: 18px;
-  font-weight: 800;
-  white-space: nowrap;
-  letter-spacing: 2px;
-}
-
-.brand-info p {
-  color: #aebbd0;
-  font-size: 13px;
-  margin-top: 5px;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.whatsapp {
-  background: #16a653;
-  color: white;
-  text-decoration: none;
-  padding: 14px 16px;
-  border-radius: 14px;
-  font-size: 14px;
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-.fullscreen {
-  background: #242d3b;
-  color: #ffc64d;
-  border: 1px solid #9b762b;
-  padding: 13px;
-  border-radius: 14px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-/* NEXT TOPPERS TITLE BAR */
-.title-bar {
-  width: 100%;
-  min-height: 75px;
-  background: white;
-  display: flex;
-  align-items: center;
-  padding: 12px 20px;
-  gap: 13px;
-  flex-shrink: 0;
-  box-shadow: 0 3px 12px #0000000d;
-  z-index: 5;
-}
-
-.title-logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #071a32;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffc64d;
-  font-size: 24px;
-}
-
-.title-text {
-  color: #101b32;
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-/* WEBSITE AREA */
-.website-area {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  background: #f4f7fb;
-}
-
-/*
-  Crop the original NEXUS LEARNINGS title strip.
-  Adjust --crop if the source website's top spacing changes.
-*/
-.website-frame {
-  display: block;
-  width: 100%;
-  height: calc(100% + 125px);
-  border: none;
-  background: white;
-  transform: translateY(-125px);
-}
-
-/* MOBILE */
-@media(max-width: 480px) {
-  .header {
-    min-height: 78px;
-    padding: 10px 9px;
-    gap: 5px;
-  }
-
-  .logo {
-    width: 47px;
-    height: 47px;
-    min-width: 47px;
-    font-size: 26px;
-  }
-
-  .brand {
-    gap: 7px;
-  }
-
-  .brand-info h2 {
-    font-size: 13px;
-    letter-spacing: 1px;
-  }
-
-  .brand-info p {
-    font-size: 11px;
-  }
-
-  .actions {
-    gap: 6px;
-  }
-
-  .whatsapp {
-    padding: 12px 10px;
-    font-size: 12px;
-  }
-
-  .fullscreen {
-    padding: 12px 9px;
-    font-size: 12px;
-  }
-
-  .title-bar {
-    min-height: 68px;
-    padding: 10px 15px;
-    gap: 10px;
-  }
-
-  .title-logo {
-    width: 43px;
-    height: 43px;
-    font-size: 21px;
-  }
-
-  .title-text {
-    font-size: 21px;
-  }
-}
-
-@media(max-width: 350px) {
-  .brand-info h2 {
-    font-size: 11px;
-  }
-
-  .whatsapp {
-    padding: 10px 7px;
-    font-size: 11px;
-  }
-
-  .title-text {
-    font-size: 18px;
-  }
+iframe{
+ width:100%;
+ height:calc(100% + 64px);
+ transform:translateY(-64px);
+ border:0;display:block;
 }
 </style>
 </head>
-
 <body>
 
-<div class="app">
+<header class="topbar">
+ <a class="brand" href="https://study-orbit-eta.vercel.app/">
+  STUDY ORBIT <span>🐼</span>
+ </a>
+ <a class="wa-btn" href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w" target="_blank" rel="noopener">
+  💬 Join Whatsapp ↗
+ </a>
+</header>
 
-  <!-- STUDY ORBIT HEADER -->
-  <header class="header">
-
-    <div class="brand">
-      <div class="logo">🐼</div>
-
-      <div class="brand-info">
-        <h2>ＳＴＵＤＹ ＯＲＢＩＴ</h2>
-        <p>Next Toppers • Batches</p>
-      </div>
-    </div>
-
-    <div class="actions">
-
-      <a
-        class="whatsapp"
-        href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w"
-        target="_blank"
-        rel="noopener noreferrer">
-        WhatsApp ↗
-      </a>
-
-      <button class="fullscreen" onclick="toggleFullscreen()">
-        Full ↗
-      </button>
-
-    </div>
-  </header>
-
-  <!-- NEXT TOPPERS TITLE -->
-  <section class="title-bar">
-    <div class="title-logo">🎓</div>
-    <div class="title-text">NEXT TOPPERS</div>
-  </section>
-
-  <!-- ORIGINAL NEXT TOPPERS WEBSITE -->
-  <main class="website-area">
-
-    <iframe
-      class="website-frame"
-      src="https://nexus-toppers.ai.studio/"
-      title="Next Toppers Courses"
-      allow="fullscreen"
-      loading="eager">
-    </iframe>
-
-  </main>
-
-</div>
-
-<script>
-function toggleFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen?.()
-      .catch(() => {});
-  } else {
-    document.exitFullscreen?.();
-  }
-}
-</script>
+<main class="frame-wrap">
+ <iframe
+  src="https://nexus-toppers.ai.studio/"
+  title="Study Orbit Next Toppers"
+  sandbox="allow-scripts allow-same-origin allow-forms allow-popups-to-escape-sandbox"
+  allow="fullscreen; autoplay">
+ </iframe>
+</main>
 
 </body>
 </html>
