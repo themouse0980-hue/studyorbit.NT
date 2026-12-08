@@ -3,157 +3,657 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071326">
-<title>STUDY ORBIT • Next Toppers</title>
+<title>STUDY ORBIT 🐼</title>
+
 <style>
-:root{
- --bg:#071326;--bg2:#0b1d36;
- --gold:#f5c65b;--text:#f5f7ff;--muted:#aab8ce;
- --line:rgba(255,255,255,.12);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:var(--bg);color:var(--text);
- font-family:system-ui,-apple-system,Arial,sans-serif;
- height:100vh;display:flex;flex-direction:column;overflow:hidden;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* SPLASH */
-.splash{
- position:fixed;inset:0;z-index:999;
- background:radial-gradient(circle at top,#133b7a,#050f21 75%);
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- text-align:center;padding:24px;gap:10px;
- transition:opacity .35s ease;
-}
-.splash.hide{opacity:0;pointer-events:none}
-.splash-logo{
- width:92px;height:92px;border-radius:50%;
- background:#fff;color:#071326;display:grid;place-items:center;
- font-size:42px;box-shadow:0 0 0 6px rgba(245,198,91,.35);
- margin-bottom:4px;
-}
-.splash h1{font-size:27px;color:var(--gold);letter-spacing:1px}
-.splash p{font-size:13px;color:#cbd5e1}
-.platform-pill{
- margin-top:2px;
- padding:6px 16px;border-radius:10px;
- background:rgba(245,198,91,.13);
- border:1px solid rgba(245,198,91,.5);
- color:#fde68a;font-size:12px;font-weight:800;letter-spacing:1.2px;
-}
-.bar-track{
- width:220px;height:5px;border-radius:99px;
- background:rgba(255,255,255,.15);overflow:hidden;margin-top:6px;
-}
-.bar-fill{
- width:0;height:100%;
- background:linear-gradient(90deg,#f5c65b,#38bdf8);
- transition:width 1s ease;
+body {
+  font-family: Georgia, serif;
+  background: #f4f7fb;
+  color: #101b32;
 }
 
-/* TOP BAR */
-.topbar{
- position:relative;z-index:20;
- background:#071326;
- border-bottom:1px solid var(--line);
- padding:10px 14px;
- display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
-.brand{
- display:flex;align-items:center;gap:10px;min-width:0;
-}
-.brand-badge{
- width:34px;height:34px;border-radius:50%;
- background:#fff;color:#071326;display:grid;place-items:center;
- font-size:18px;flex-shrink:0;
-}
-.brand-text{min-width:0}
-.brand-text strong{
- color:var(--gold);font-size:14px;display:block;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.brand-text small{
- color:var(--muted);font-size:11px;display:block;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+/* HEADER */
+.header {
+  background: #061327;
+  color: white;
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 12px #0002;
 }
 
-/* RIGHT SIDE ACTIONS */
-.right-actions{
- display:flex;align-items:center;gap:8px;flex-shrink:0;
-}
-.wa-btn{
- background:#16a34a;color:#fff;text-decoration:none;
- padding:7px 12px;border-radius:9px;font-size:12px;font-weight:800;
- display:inline-flex;align-items:center;gap:5px;
-}
-.wa-btn:hover{background:#15803d}
-.open-btn{
- background:rgba(245,198,91,.14);color:var(--gold);text-decoration:none;
- border:1px solid rgba(245,198,91,.4);
- padding:7px 10px;border-radius:9px;font-size:12px;font-weight:800;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
-/* CLEAN FULL FRAME */
-.frame-box{
- position:relative;
- flex:1;
- width:100%;
- overflow:hidden;
- background:#fff;
+.logo {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  flex-shrink: 0;
 }
-iframe{
- width:100%;
- height:calc(100% + 56px);
- transform:translateY(-56px);
- border:0;
- display:block;
+
+.brand-text h2 {
+  color: #ffc64d;
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  white-space: nowrap;
+}
+
+.brand-text p {
+  color: #aebbd0;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.whatsapp {
+  background: #16a653;
+  color: white;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  padding: 13px 15px;
+  border-radius: 13px;
+  white-space: nowrap;
+}
+
+.full-btn {
+  background: #242d3b;
+  border: 1px solid #9b762b;
+  color: #ffca55;
+  padding: 13px 13px;
+  border-radius: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* SEARCH AREA */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 14px;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #e0e7f0;
+  border-radius: 50px;
+  padding: 0 18px;
+  height: 68px;
+  box-shadow: 0 3px 8px #142b5915;
+  margin-bottom: 30px;
+  gap: 12px;
+}
+
+.search-icon {
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  color: #91a3bd;
+}
+
+.search-wrap input {
+  border: none;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  color: #243653;
+  background: transparent;
+}
+
+.search-wrap input::placeholder {
+  color: #91a3bd;
+}
+
+.filter-btn {
+  border: 1px solid #dce5f0;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  background: #f8faff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* FILTERS */
+.filters {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -15px 0 22px;
+}
+
+.filters.show {
+  display: flex;
+}
+
+.filters button {
+  padding: 9px 15px;
+  border: 1px solid #dce5f0;
+  border-radius: 20px;
+  background: white;
+  color: #19335d;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: #175dff;
+  color: white;
+}
+
+/* COURSE GRID */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.course-card {
+  background: white;
+  border-radius: 27px;
+  overflow: hidden;
+  border: 1px solid #e1e8f0;
+  box-shadow: 0 2px 5px #00000012;
+  min-width: 0;
+  transition: 0.2s;
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+}
+
+/* COURSE IMAGE AREA */
+.course-image {
+  height: 175px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 12px;
+  color: white;
+  background: linear-gradient(135deg, #063c30, #00a477);
+}
+
+.course-image.purple {
+  background: linear-gradient(135deg, #31003c, #a500a9);
+}
+
+.course-image.blue {
+  background: linear-gradient(135deg, #001d43, #0873c9);
+}
+
+.course-image.red {
+  background: linear-gradient(135deg, #721000, #f04b00);
+}
+
+.course-image.orange {
+  background: linear-gradient(135deg, #8b3b00, #ffae00);
+}
+
+.course-image h2 {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(19px, 3vw, 29px);
+  line-height: 1.15;
+  text-shadow: 2px 3px 3px #0008;
+}
+
+.course-image small {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ffdf00;
+  color: black;
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+}
+
+.course-image .price-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ffdf00;
+  color: #111;
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* CARD DETAILS */
+.details {
+  padding: 16px 17px 18px;
+}
+
+.details h3 {
+  font-size: 19px;
+  line-height: 1.45;
+  min-height: 55px;
+  color: #101b32;
+  font-weight: 900;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.price-label {
+  color: #91a3bd;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.price {
+  color: #1761ff;
+  font-size: 22px;
+  font-weight: 900;
+  margin-top: 4px;
+}
+
+.study-btn {
+  background: #1761ff;
+  color: white;
+  border: none;
+  padding: 13px 17px;
+  border-radius: 30px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 7px #1761ff30;
+}
+
+.no-result {
+  display: none;
+  text-align: center;
+  padding: 35px 10px;
+  color: #73829a;
+  font-family: Arial, sans-serif;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  background: #061327;
+  color: #aebbd0;
+  padding: 22px 10px;
+  margin-top: 35px;
+  font-family: Arial, sans-serif;
+}
+
+footer strong {
+  color: #ffc64d;
+}
+
+/* MOBILE */
+@media(max-width: 480px) {
+  .header {
+    padding: 13px 10px;
+    gap: 6px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+  }
+
+  .brand-text h2 {
+    font-size: 15px;
+  }
+
+  .brand-text p {
+    font-size: 11px;
+  }
+
+  .whatsapp {
+    padding: 11px 10px;
+    font-size: 12px;
+  }
+
+  .full-btn {
+    padding: 11px 9px;
+    font-size: 12px;
+  }
+
+  .container {
+    padding: 22px 12px;
+  }
+
+  .course-grid {
+    gap: 13px;
+  }
+
+  .course-image {
+    height: 130px;
+    padding: 7px;
+  }
+
+  .details {
+    padding: 12px 10px 14px;
+  }
+
+  .details h3 {
+    font-size: 15px;
+    min-height: 58px;
+  }
+
+  .price-label {
+    font-size: 13px;
+  }
+
+  .price {
+    font-size: 19px;
+  }
+
+  .study-btn {
+    font-size: 14px;
+    padding: 11px 12px;
+  }
+
+  .search-wrap {
+    height: 60px;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<div class="splash" id="splash">
- <div class="splash-logo">🐼</div>
- <h1>STUDY ORBIT</h1>
- <p>Learn • Practice • Grow</p>
- <div class="platform-pill">✦ NEXT TOPPERS ✦</div>
- <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
-</div>
+<!-- HEADER -->
+<header class="header">
 
-<header class="topbar">
- <div class="brand">
-  <div class="brand-badge">🐼</div>
-  <div class="brand-text">
-   <strong>STUDY ORBIT</strong>
-   <small>Next Toppers • Batches</small>
+  <div class="brand">
+    <div class="logo">🐼</div>
+
+    <div class="brand-text">
+      <h2>ＳＴＵＤＹ ＯＲＢＩＴ</h2>
+      <p>Next Toppers • Batches</p>
+    </div>
   </div>
- </div>
 
- <div class="right-actions">
-  <a class="wa-btn" href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w" target="_blank" rel="noopener">WhatsApp ↗</a>
-  <a class="open-btn" href="https://nexus-toppers.ai.studio/" target="_blank" rel="noopener">Full ↗</a>
- </div>
+  <div class="header-buttons">
+    <a class="whatsapp"
+       href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w"
+       target="_blank" rel="noopener">
+      WhatsApp ↗
+    </a>
+
+    <button class="full-btn" onclick="toggleFullScreen()">
+      Full ↗
+    </button>
+  </div>
+
 </header>
 
-<section class="frame-box">
- <iframe
-  src="https://nexus-toppers.ai.studio/"
-  title="Next Toppers"
-  sandbox="allow-scripts allow-same-origin allow-forms allow-popups-to-escape-sandbox"
-  allow="fullscreen; autoplay">
- </iframe>
-</section>
+<main class="container">
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search by class, batch..."
+      oninput="searchCourses()">
+
+    <button class="filter-btn" onclick="toggleFilters()">
+      ⚲
+    </button>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters" id="filters">
+    <button class="active" onclick="filterClass('all', this)">All</button>
+    <button onclick="filterClass('8th', this)">Class 8th</button>
+    <button onclick="filterClass('10th', this)">Class 10th</button>
+    <button onclick="filterClass('12th', this)">Class 12th</button>
+  </div>
+
+  <!-- COURSES -->
+  <div class="course-grid" id="courseGrid">
+
+    <div class="course-card" data-class="all">
+      <div class="course-image">
+        <small>FREE</small>
+        <h2>SAMPLE PAPER<br>SOLUTIONS</h2>
+      </div>
+      <div class="details">
+        <h3>SAMPLE PAPER SOLUTIONS</h3>
+        <div class="bottom">
+          <div>
+            <div class="price-label">PRICE</div>
+            <div class="price">FREE</div>
+          </div>
+          <button class="study-btn" onclick="openCourse('Sample Paper Solutions')">STUDY →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-class="8th">
+      <div class="course-image purple">
+        <small>Class 8th</small>
+        <span class="price-tag">FREE</span>
+        <h2>निर्माण<br>FOUNDATION BATCH</h2>
+      </div>
+      <div class="details">
+        <h3>NIRMAAN BATCH CLASS 8TH 2026-27</h3>
+        <div class="bottom">
+          <div>
+            <div class="price-label">PRICE</div>
+            <div class="price">FREE</div>
+          </div>
+          <button class="study-btn" onclick="openCourse('Nirmaan Batch')">STUDY →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-class="8th">
+      <div class="course-image blue">
+        <small>Class 8th</small>
+        <span class="price-tag">FREE</span>
+        <h2>निर्माण 2.0<br>FOUNDATION BATCH</h2>
+      </div>
+      <div class="details">
+        <h3>NIRMAAN 2.0 BATCH CLASS 8TH 2026-27</h3>
+        <div class="bottom">
+          <div>
+            <div class="price-label">PRICE</div>
+            <div class="price">FREE</div>
+          </div>
+          <button class="study-btn" onclick="openCourse('Nirmaan 2.0 Batch')">STUDY →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-class="8th">
+      <div class="course-image orange">
+        <small>Class 6th to 8th</small>
+        <span class="price-tag">FREE</span>
+        <h2>SUMMER CAMP<br>ENROLL NOW</h2>
+      </div>
+      <div class="details">
+        <h3>NIRMAAN SUMMER CAMP 2026-27</h3>
+        <div class="bottom">
+          <div>
+            <div class="price-label">PRICE</div>
+            <div class="price">FREE</div>
+          </div>
+          <button class="study-btn" onclick="openCourse('Nirmaan Summer Camp')">STUDY →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-class="12th">
+      <div class="course-image red">
+        <small>Class 12th</small>
+        <span class="price-tag">FREE</span>
+        <h2>प्रारंभ<br>COMMERCE</h2>
+      </div>
+      <div class="details">
+        <h3>COMMERCE 12TH - PRARAMBH 2.0 (2026-27)</h3>
+        <div class="bottom">
+          <div>
+            <div class="price-label">PRICE</div>
+            <div class="price">FREE</div>
+          </div>
+          <button class="study-btn" onclick="openCourse('Commerce 12th')">STUDY →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-class="12th">
+      <div class="course-image red">
+        <small>Class 12th</small>
+        <span class="price-tag">FREE</span>
+        <h2>प्रारंभ<br>SCIENCE</h2>
+      </div>
+      <div class="details">
+        <h3>SCIENCE (PCMB) 12TH - PRARAMBH 2.0 (2026-27)</h3>
+        <div class="bottom">
+          <div>
+            <div class="price-label">PRICE</div>
+            <div class="price">FREE</div>
+          </div>
+          <button class="study-btn" onclick="openCourse('Science 12th')">STUDY →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-class="10th">
+      <div class="course-image blue">
+        <small>Class 10th</small>
+        <span class="price-tag">FREE</span>
+        <h2>BOARD<br>PREPARATION</h2>
+      </div>
+      <div class="details">
+        <h3>CLASS 10TH BOARD BATCH 2026-27</h3>
+        <div class="bottom">
+          <div>
+            <div class="price-label">PRICE</div>
+            <div class="price">FREE</div>
+          </div>
+          <button class="study-btn" onclick="openCourse('Class 10th Batch')">STUDY →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="no-result" id="noResult">
+    No courses found!
+  </div>
+
+</main>
+
+<footer>
+  <strong>ＳＴＵＤＹ ＯＲＢＩＴ 🐼</strong>
+  <p style="margin-top:8px;">Next Toppers • Batches</p>
+  <p style="margin-top:8px;">© 2026 All Rights Reserved</p>
+</footer>
 
 <script>
-window.addEventListener("load",()=>{
- setTimeout(()=>{document.getElementById("barFill").style.width="100%";},60);
- setTimeout(()=>{
-  const s=document.getElementById("splash");
-  s.classList.add("hide");
-  setTimeout(()=>{s.style.display="none";},350);
- },1150);
-});
+
+/* SEARCH */
+function searchCourses() {
+  const query = document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const cards = document.querySelectorAll(".course-card");
+  let count = 0;
+
+  cards.forEach(card => {
+    const matches = card.innerText.toLowerCase().includes(query);
+    card.style.display = matches ? "" : "none";
+    if (matches) count++;
+  });
+
+  document.getElementById("noResult").style.display =
+    count === 0 ? "block" : "none";
+}
+
+/* FILTER BUTTON */
+function toggleFilters() {
+  document.getElementById("filters").classList.toggle("show");
+}
+
+/* CLASS FILTER */
+function filterClass(type, button) {
+  document.querySelectorAll(".filters button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  document.getElementById("searchInput").value = "";
+
+  const cards = document.querySelectorAll(".course-card");
+  let count = 0;
+
+  cards.forEach(card => {
+    const matches = type === "all" || card.dataset.class === type;
+    card.style.display = matches ? "" : "none";
+    if (matches) count++;
+  });
+
+  document.getElementById("noResult").style.display =
+    count === 0 ? "block" : "none";
+}
+
+/* FULL SCREEN */
+function toggleFullScreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
+}
+
+/* COURSE LINKS */
+function openCourse(name) {
+  alert(name + " ka link abhi add nahi hua hai. Apna course URL code mein add karein.");
+}
+
 </script>
+
 </body>
 </html>
